@@ -14,7 +14,7 @@ export default function BuilderPage() {
   React.useEffect(() => {
     async function fetchContent() {
       const content = await builder
-        .get("page", {
+        .get("test-page", {
           url: window.location.pathname,
         })
         .promise();
@@ -39,12 +39,16 @@ export default function BuilderPage() {
   if (notFound && !isPreviewingInBuilder) {
     return <div>404 Page Not Found</div>;
   }
-
+let rendered = 0;
   // return the page when found
   return (
     <>
       {/* Render the Builder page */}
-      <BuilderComponent model="page" content={content} />
+      <BuilderComponent
+        model="test-page"
+        onStateChange={(state) => console.log(rendered++)}
+        content={content}
+      />
     </>
   );
 }

@@ -9,6 +9,7 @@ export default function BuilderPage() {
   const isPreviewingInBuilder = useIsPreviewing();
   const [notFound, setNotFound] = React.useState(false);
   const [content, setContent] = React.useState(null);
+  const locale = 'en';
 
   // get the page content from Builder
   React.useEffect(() => {
@@ -16,6 +17,7 @@ export default function BuilderPage() {
       const content = await builder
         .get("page", {
           url: window.location.pathname,
+          locale
         })
         .promise();
 
@@ -44,7 +46,7 @@ export default function BuilderPage() {
   return (
     <>
       {/* Render the Builder page */}
-      <BuilderComponent model="page" content={content} />
+      <BuilderComponent model="page" locale={locale} content={content} />
     </>
   );
 }
